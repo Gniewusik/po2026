@@ -18,7 +18,7 @@ public class Main {
             if (auto1.pozycja.getX() == cel.getX() && auto1.pozycja.getY() == cel.getY()) break;
         }
 
-        // proba zmiany biegu bez sprzegla -> wyjatek
+        // proba zmiany biegu bez sprzegla
         try {
             auto1.skrzynia.zwiekszBieg();
         } catch (IllegalStateException e) {

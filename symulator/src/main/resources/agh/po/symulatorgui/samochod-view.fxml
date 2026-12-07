@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+   <!-- LEWA STRONA: akordeon z komponentami samochodu -->
+   <left>
+      <VBox prefWidth="280.0" BorderPane.alignment="CENTER">
+         <children>
+            <TitledPane animated="false" collapsible="false" text="Samochód">
+               <content>
+                  <VBox spacing="5.0">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                     <children>
+                        <GridPane hgap="8.0" vgap="4.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="90.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Model" GridPane.rowIndex="0" />
+                              <TextField fx:id="modelTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="Nr rejestracyjny" GridPane.rowIndex="1" />
+                              <TextField fx:id="nrRejestracyjnyTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Waga" GridPane.rowIndex="2" />
+                              <TextField fx:id="wagaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Prędkość" GridPane.rowIndex="3" />
+                              <TextField fx:id="predkoscTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                           <children>
+                              <Button fx:id="wlaczButton" mnemonicParsing="false" text="Włącz" />
+                              <Button fx:id="wylaczButton" mnemonicParsing="false" text="Wyłącz" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+            <TitledPane animated="false" collapsible="false" text="Skrzynia Biegów">
+               <content>
+                  <VBox spacing="5.0">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                     <children>
+                        <GridPane hgap="8.0" vgap="4.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="90.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Nazwa" GridPane.rowIndex="0" />
+                              <TextField fx:id="skrzyniaNazwaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="Cena" GridPane.rowIndex="1" />
+                              <TextField fx:id="skrzyniaCenaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Waga" GridPane.rowIndex="2" />
+                              <TextField fx:id="skrzyniaWagaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Bieg" GridPane.rowIndex="3" />
+                              <TextField fx:id="biegTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                           <children>
+                              <Button fx:id="zwiekszBiegButton" mnemonicParsing="false" text="Zwiększ bieg" />
+                              <Button fx:id="zmniejszBiegButton" mnemonicParsing="false" text="Zmniejsz bieg" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+            <TitledPane animated="false" collapsible="false" text="Silnik">
+               <content>
+                  <VBox spacing="5.0">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                     <children>
+                        <GridPane hgap="8.0" vgap="4.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="90.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Nazwa" GridPane.rowIndex="0" />
+                              <TextField fx:id="silnikNazwaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="Cena" GridPane.rowIndex="1" />
+                              <TextField fx:id="silnikCenaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Waga" GridPane.rowIndex="2" />
+                              <TextField fx:id="silnikWagaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Obroty" GridPane.rowIndex="3" />
+                              <TextField fx:id="obrotyTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                           <children>
+                              <Button fx:id="dodajGazuButton" mnemonicParsing="false" text="Dodaj gazu" />
+                              <Button fx:id="ujmijGazuButton" mnemonicParsing="false" text="Ujmij gazu" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+            <TitledPane animated="false" collapsible="false" text="Sprzęgło">
+               <content>
+                  <VBox spacing="5.0">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                     <children>
+                        <GridPane hgap="8.0" vgap="4.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="90.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Nazwa" GridPane.rowIndex="0" />
+                              <TextField fx:id="sprzegloNazwaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="Cena" GridPane.rowIndex="1" />
+                              <TextField fx:id="sprzegloCenaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Waga" GridPane.rowIndex="2" />
+                              <TextField fx:id="sprzegloWagaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label text="Stan" GridPane.rowIndex="3" />
+                              <TextField fx:id="stanSprzeglaTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                           </children>
+                        </GridPane>
+                        <HBox spacing="8.0">
+                           <children>
+                              <Button fx:id="nacisnijButton" mnemonicParsing="false" text="Naciśnij" />
+                              <Button fx:id="zwolnijButton" mnemonicParsing="false" text="Zwolnij" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+         </children>
+      </VBox>
+   </left>
+
+   <!-- ŚRODEK: zielona mapa z ikoną samochodu -->
+   <center>
+      <Pane style="-fx-background-color: #4caf50;" BorderPane.alignment="CENTER">
+         <children>
+            <Group fx:id="samochodIcon" layoutX="51.0" layoutY="28.0" scaleX="3.0" scaleY="3.0">
+               <children>
+                  <SVGPath content="M6 17L9 9H28L33 17H37V22H33C33 24.2 31.2 26 29 26C26.8 26 25 24.2 25 22H14C14 24.2 12.2 26 10 26C7.8 26 6 24.2 6 22H3V17H6Z" fill="#2563EB" />
+                  <Circle fill="#1E293B" layoutX="10.0" layoutY="22.0" radius="2.5" />
+                  <Circle fill="#1E293B" layoutX="29.0" layoutY="22.0" radius="2.5" />
+                  <SVGPath content="M10.5 11H18V16H8.5L10.5 11Z" fill="#DBEAFE" />
+                  <SVGPath content="M20 11H26.5L29.5 16H20V11Z" fill="#DBEAFE" />
+               </children>
+            </Group>
+         </children>
+      </Pane>
+   </center>
+</BorderPane>
