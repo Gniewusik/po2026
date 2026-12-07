@@ -1,32 +1,51 @@
 package symulator;
 
 public class SkrzyniaBiegow extends Komponent {
-    private int aktualnyPrzebieg;
-    private int iloscBiegow = 5;
-    private int aktualnePrzelozenie = 1;
-    private Sprzeglo sprzeglo = new Sprzeglo();
+    private int aktualnyBieg; // 0 = luz
+    private int iloscBiegow;
+    private Sprzeglo sprzeglo;
+
+    public SkrzyniaBiegow() {
+        this(new Sprzeglo(), 5);
+    }
+
+    public SkrzyniaBiegow(Sprzeglo sprzeglo, int iloscBiegow) {
+        this.sprzeglo = sprzeglo;
+        this.iloscBiegow = iloscBiegow;
+    }
 
     public Sprzeglo getSprzeglo() {
         return sprzeglo;
     }
 
-    public void zwiekszBieg() {
-        if (!sprzeglo.getStanSprzegla()) {
-            throw new IllegalStateException("Nie mozna zmienic biegu bez sprzegla!");
-        }
-        if (aktualnePrzelozenie == -1) aktualnePrzelozenie = 1;
-        else if (aktualnePrzelozenie < iloscBiegow) aktualnePrzelozenie++;
+    public int getAktualnyBieg() {
+        return aktualnyBieg;
     }
 
-    public void zmniejszBieg() {
-        if (!sprzeglo.getStanSprzegla()) {
-            throw new IllegalStateException("Nie mozna zmienic biegu bez sprzegla!");
-        }
-        if (aktualnePrzelozenie == 1) aktualnePrzelozenie = -1;
-        else if (aktualnePrzelozenie > 1) aktualnePrzelozenie--;
+    public int getIloscBiegow() {
+        return iloscBiegow;
     }
 
-    public int getAktualnyPrzelozenie() {
-        return aktualnePrzelozenie;
+    // bieg w gore (maks. iloscBiegow), tylko przy wcisnietym sprzegle
+    public void zwiekszBieg() throws Exception {
+        sprawdzSprzeglo();
+        if (aktualnyBieg < iloscBiegow) aktualnyBieg++;
+    }
+
+    // bieg w dol (min. 0 = luz), tylko przy wcisnietym sprzegle
+    public void zmniejszBieg() throws Exception {
+        sprawdzSprzeglo();
+        if (aktualnyBieg > 0) aktualnyBieg--;
+    }
+
+    // wylaczenie samochodu: bieg na luz, bez sprawdzania sprzegla
+    public void zerujBieg() {
+        aktualnyBieg = 0;
+    }
+
+    private void sprawdzSprzeglo() throws Exception {
+        if (!sprzeglo.getStanSprzegla()) {
+            throw new Exception("Nie można zmienić biegu bez wciśniętego sprzęgła!");
+        }
     }
 }

@@ -20,17 +20,18 @@ public class Pozycja {
         return y;
     }
 
-    public void aktualizujPozycje(double x, double y) {
-        this.x = x;
-        this.y = y;
+    // przesuwa pozycje o podane wartosci (deltaX, deltaY)
+    public void aktualizujPozycje(double deltaX, double deltaY) {
+        this.x += deltaX;
+        this.y += deltaY;
     }
 
-    // przesuwa te pozycje w strone celu o droge V * dt
-    public void przemiesc(double dt, double V, Pozycja cel) {
+    // przesuwa te pozycje w strone celu o droge v * dt
+    public void przemiesc(double dt, double v, Pozycja cel) {
         double dx = cel.x - this.x;
         double dy = cel.y - this.y;
         double odleglosc = Math.sqrt(dx * dx + dy * dy);
-        double droga = V * dt;
+        double droga = v * dt;
 
         if (odleglosc <= droga) {
             this.x = cel.x;

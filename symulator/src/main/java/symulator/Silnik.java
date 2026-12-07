@@ -1,29 +1,46 @@
 package symulator;
 
 public class Silnik extends Komponent {
-    private int maxObroty = 6000;
+    public static final int OBROTY_JALOWE = 800;
+    private static final int KROK_OBROTOW = 100;
+
+    private int maxObroty = 5000;
     private int obroty;
 
     public int getObroty() {
-        return this.obroty;
+        return obroty;
+    }
+
+    public int getMaxObroty() {
+        return maxObroty;
     }
 
     public void uruchom() {
-        this.obroty = 1000;
+        obroty = OBROTY_JALOWE;
     }
 
     public void zatrzymaj() {
-        this.obroty = 0;
+        obroty = 0;
     }
 
-    // obroty zawsze w zakresie 0 ... maxObroty
+    // zwieksza obroty o 100, ale nie powyzej maxObroty
+    public void zwiekszObroty() {
+        zwiekszObroty(KROK_OBROTOW);
+    }
+
     public void zwiekszObroty(int ile) {
-        this.obroty += ile;
-        if (this.obroty > maxObroty) this.obroty = maxObroty;
+        obroty += ile;
+        if (obroty > maxObroty) obroty = maxObroty;
+    }
+
+    // zmniejsza obroty o 100, ale nie ponizej obrotow jalowych (gdy silnik pracuje)
+    public void zmniejszObroty() {
+        zmniejszObroty(KROK_OBROTOW);
     }
 
     public void zmniejszObroty(int ile) {
-        this.obroty -= ile;
-        if (this.obroty < 0) this.obroty = 0;
+        if (obroty == 0) return; // silnik wylaczony
+        obroty -= ile;
+        if (obroty < OBROTY_JALOWE) obroty = OBROTY_JALOWE;
     }
 }
